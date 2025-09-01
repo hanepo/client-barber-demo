@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gentleman's Edge Barbershop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for elements that need more styling than Tailwind provides */
+        .booking-step {
+            transition: all 0.3s ease;
+        }
+        .booking-step.active {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .barber-card:hover .barber-overlay {
+            opacity: 1;
+        }
+        .calendar-day.available:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+        #confirmationModal {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-black text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-cut text-blue-500 text-2xl"></i>
+                <span class="text-xl font-bold">Gentleman's Edge</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-blue-400 transition">Home</a>
+                <a href="#services" class="hover:text-blue-400 transition">Services</a>
+                <a href="#barbers" class="hover:text-blue-400 transition">Our Barbers</a>
+                <a href="#booking" class="hover:text-blue-400 transition">Book Now</a>
+                <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+            </div>
+            <button class="md:hidden text-white focus:outline-none" id="mobileMenuButton">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-black pb-4 px-4" id="mobileMenu">
+            <a href="#home" class="block py-2 hover:text-blue-400 transition">Home</a>
+            <a href="#services" class="block py-2 hover:text-blue-400 transition">Services</a>
+            <a href="#barbers" class="block py-2 hover:text-blue-400 transition">Our Barbers</a>
+            <a href="#booking" class="block py-2 hover:text-blue-400 transition">Book Now</a>
+            <a href="#contact" class="block py-2 hover:text-blue-400 transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen bg-gray-900 text-white flex items-center">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="bg-cover bg-center absolute inset-0" style="background-image: url('https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80');"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-2xl">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Precision Cuts For The Modern Gentleman</h1>
+                <p class="text-xl mb-8">Experience the art of traditional barbering with a contemporary edge at Gentleman's Edge Barbershop.</p>
+                <a href="#booking" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold transition inline-block">Book Your Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Services</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">We offer a wide range of premium grooming services tailored to your individual style and needs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1521590832167-7acbfaa80c42?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1586&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Classic Gentleman's Cut</h3>
+                        <p class="text-gray-600 mb-4">A timeless haircut with scissor work on top and clipper work on the sides, finished with a hot towel treatment.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">$45</span>
+                            <span class="text-sm text-gray-500">60 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Skin Fade</h3>
+                        <p class="text-gray-600 mb-4">A seamless transition from skin to hair length, creating a sharp, clean look that's highly requested.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">$50</span>
+                            <span class="text-sm text-gray-500">45 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1562784154-608d189f42f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Beard Trim & Shape-up</h3>
+                        <p class="text-gray-600 mb-4">Professional beard shaping and trimming to maintain your desired look with precision tools.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">$30</span>
+                            <span class="text-sm text-gray-500">30 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1599351431405-41ecca3eb0f0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Hot Towel Shave</h3>
+                        <p class="text-gray-600 mb-4">The ultimate traditional shave experience with hot towels, pre-shave oil, and a straight razor finish.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">$40</span>
+                            <span class="text-sm text-gray-500">45 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1596704017256-dfb4c3b1e2d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Hair Coloring</h3>
+                        <p class="text-gray-600 mb-4">Professional hair coloring services including full color, highlights, and gray coverage.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">$65+</span>
+                            <span class="text-sm text-gray-500">90 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519699047748-de8e457a634e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kids' Cut</h3>
+                        <p class="text-gray-600 mb-4">Specialized haircuts for children in a fun, comfortable environment with experienced barbers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">$35</span>
+                            <span class="text-sm text-gray-500">30 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#booking" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold transition">View All Services & Book</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barbers Section -->
+    <section id="barbers" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Meet Our Barbers</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">Our skilled barbers combine traditional techniques with modern styles to give you the perfect look.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Barber 1 -->
+                <div class="barber-card bg-white rounded-lg shadow-lg overflow-hidden relative">
+                    <div class="h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1583864697781-a88072735e90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                    <div class="barber-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition duration-300 p-6">
+                        <h3 class="text-white text-2xl font-bold mb-2">Marcus Johnson</h3>
+                        <p class="text-blue-300 mb-4">Master Barber</p>
+                        <p class="text-white text-center mb-4">Specializing in classic cuts and beard grooming with 15 years of experience in traditional barbering.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-white hover:text-blue-400 transition"><i class="fab fa-instagram text-xl"></i></a>
+                            <a href="#" class="text-white hover:text-blue-400 transition"><i class="fab fa-twitter text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barber 2 -->
+                <div class="barber-card bg-white rounded-lg shadow-lg overflow-hidden relative">
+                    <div class="h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                    <div class="barber-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition duration-300 p-6">
+                        <h3 class="text-white text-2xl font-bold mb-2">Carlos Rodriguez</h3>
+                        <p class="text-blue-300 mb-4">Fade Specialist</p>
+                        <p class="text-white text-center mb-4">Known for precision fades and modern styles with a keen eye for detail and symmetry.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-white hover:text-blue-400 transition"><i class="fab fa-instagram text-xl"></i></a>
+                            <a href="#" class="text-white hover:text-blue-400 transition"><i class="fab fa-twitter text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barber 3 -->
+                <div class="barber-card bg-white rounded-lg shadow-lg overflow-hidden relative">
+                    <div class="h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1583864697781-a88072735e90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                    <div class="barber-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition duration-300 p-6">
+                        <h3 class="text-white text-2xl font-bold mb-2">Jamal Williams</h3>
+                        <p class="text-blue-300 mb-4">Creative Designer</p>
+                        <p class="text-white text-center mb-4">Expert in creative designs, patterns, and artistic haircuts that make a statement.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-white hover:text-blue-400 transition"><i class="fab fa-instagram text-xl"></i></a>
+                            <a href="#" class="text-white hover:text-blue-400 transition"><i class="fab fa-twitter text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#booking" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold transition">Book With Your Favorite Barber</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Book Your Appointment</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">Select your service, preferred barber, and available time slot to secure your appointment.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-gray-50 rounded-xl shadow-lg overflow-hidden">
+                <!-- Booking Steps Indicator -->
+                <div class="flex justify-between px-8 py-6 bg-gray-100">
+                    <div class="booking-step text-center relative">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center mx-auto mb-2 font-bold">1</div>
+                        <span class="font-medium">Select Service</span>
+                    </div>
+                    <div class="booking-step text-center relative opacity-50">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center mx-auto mb-2 font-bold">2</div>
+                        <span class="font-medium">Choose Barber</span>
+                    </div>
+                    <div class="booking-step text-center relative opacity-50">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center mx-auto mb-2 font-bold">3</div>
+                        <span class="font-medium">Pick Date & Time</span>
+                    </div>
+                    <div class="booking-step text-center relative opacity-50">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center mx-auto mb-2 font-bold">4</div>
+                        <span class="font-medium">Your Details</span>
+                    </div>
+                </div>
+
+                <!-- Booking Form Content -->
+                <div class="p-8">
+                    <!-- Step 1: Select Service -->
+                    <div id="step1" class="booking-content">
+                        <h3 class="text-xl font-bold mb-6">Select Your Service</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="service" id="service1" class="mr-4" checked>
+                                <label for="service1" class="flex-1 cursor-pointer">
+                                    <div class="flex justify-between">
+                                        <span class="font-medium">Classic Gentleman's Cut</span>
+                                        <span class="font-bold text-blue-600">$45</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mt-1">60 min • Scissor cut with hot towel finish</p>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="service" id="service2" class="mr-4">
+                                <label for="service2" class="flex-1 cursor-pointer">
+                                    <div class="flex justify-between">
+                                        <span class="font-medium">Skin Fade</span>
+                                        <span class="font-bold text-blue-600">$50</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mt-1">45 min • Seamless fade from skin to hair</p>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="service" id="service3" class="mr-4">
+                                <label for="service3" class="flex-1 cursor-pointer">
+                                    <div class="flex justify-between">
+                                        <span class="font-medium">Beard Trim & Shape-up</span>
+                                        <span class="font-bold text-blue-600">$30</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mt-1">30 min • Precision beard grooming</p>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="service" id="service4" class="mr-4">
+                                <label for="service4" class="flex-1 cursor-pointer">
+                                    <div class="flex justify-between">
+                                        <span class="font-medium">Hot Towel Shave</span>
+                                        <span class="font-bold text-blue-600">$40</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mt-1">45 min • Traditional straight razor shave</p>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="service" id="service5" class="mr-4">
+                                <label for="service5" class="flex-1 cursor-pointer">
+                                    <div class="flex justify-between">
+                                        <span class="font-medium">Kids' Cut</span>
+                                        <span class="font-bold text-blue-600">$35</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mt-1">30 min • Specialized for children</p>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end">
+                            <button id="nextToStep2" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium transition">Next: Choose Barber</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Choose Barber -->
+                    <div id="step2" class="booking-content hidden">
+                        <h3 class="text-xl font-bold mb-6">Select Your Barber</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="barber" id="barberAny" class="mr-4" checked>
+                                <label for="barberAny" class="flex-1 cursor-pointer">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 rounded-full bg-gray-300 mr-4"></div>
+                                        <div>
+                                            <span class="font-medium">Any Available Barber</span>
+                                            <p class="text-sm text-gray-500 mt-1">We'll assign the first available expert</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="barber" id="barber1" class="mr-4">
+                                <label for="barber1" class="flex-1 cursor-pointer">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 rounded-full bg-cover bg-center mr-4" style="background-image: url('https://images.unsplash.com/photo-1583864697781-a88072735e90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                                        <div>
+                                            <span class="font-medium">Marcus Johnson</span>
+                                            <p class="text-sm text-gray-500 mt-1">Master Barber - Classic Cuts</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="barber" id="barber2" class="mr-4">
+                                <label for="barber2" class="flex-1 cursor-pointer">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 rounded-full bg-cover bg-center mr-4" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                                        <div>
+                                            <span class="font-medium">Carlos Rodriguez</span>
+                                            <p class="text-sm text-gray-500 mt-1">Fade Specialist</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center p-4 border rounded-lg hover:border-blue-400 transition cursor-pointer">
+                                <input type="radio" name="barber" id="barber3" class="mr-4">
+                                <label for="barber3" class="flex-1 cursor-pointer">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 rounded-full bg-cover bg-center mr-4" style="background-image: url('https://images.unsplash.com/photo-1583864697781-a88072735e90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');"></div>
+                                        <div>
+                                            <span class="font-medium">Jamal Williams</span>
+                                            <p class="text-sm text-gray-500 mt-1">Creative Designer</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between">
+                            <button id="backToStep1" class="text-gray-600 hover:text-blue-600 px-6 py-2 rounded-full font-medium transition">Back</button>
+                            <button id="nextToStep3" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium transition">Next: Date & Time</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Date & Time -->
+                    <div id="step3" class="booking-content hidden">
+                        <h3 class="text-xl font-bold mb-6">Select Date & Time</h3>
+                        
+                        <div class="mb-8">
+                            <div class="flex justify-between items-center mb-4">
+                                <h4 class="font-medium">June 2023</h4>
+                                <div class="flex space-x-2">
+                                    <button class="p-2 rounded-full hover:bg-gray-200 transition"><i class="fas fa-chevron-left"></i></button>
+                                    <button class="p-2 rounded-full hover:bg-gray-200 transition"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-7 gap-2 text-center">
+                                <div class="font-medium text-sm py-2">Sun</div>
+                                <div class="font-medium text-sm py-2">Mon</div>
+                                <div class="font-medium text-sm py-2">Tue</div>
+                                <div class="font-medium text-sm py-2">Wed</div>
+                                <div class="font-medium text-sm py-2">Thu</div>
+                                <div class="font-medium text-sm py-2">Fri</div>
+                                <div class="font-medium text-sm py-2">Sat</div>
+                                
+                                <!-- Calendar days -->
+                                <div class="py-2 text-gray-400">28</div>
+                                <div class="py-2 text-gray-400">29</div>
+                                <div class="py-2 text-gray-400">30</div>
+                                <div class="py-2 text-gray-400">31</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">1</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">2</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">3</div>
+                                
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">4</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">5</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">6</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">7</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">8</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">9</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">10</div>
+                                
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">11</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">12</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">13</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">14</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">15</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">16</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">17</div>
+                                
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">18</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">19</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">20</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">21</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">22</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">23</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">24</div>
+                                
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">25</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">26</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">27</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">28</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">29</div>
+                                <div class="calendar-day py-2 rounded-full cursor-pointer">30</div>
+                                <div class="py-2 text-gray-400">1</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-medium mb-4">Available Time Slots</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">9:00 AM</div>
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">10:00 AM</div>
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">11:00 AM</div>
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">12:00 PM</div>
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">1:00 PM</div>
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">2:00 PM</div>
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">3:00 PM</div>
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">4:00 PM</div>
+                                <div class="time-slot p-3 border rounded-lg text-center cursor-pointer hover:border-blue-400 transition">5:00 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between">
+                            <button id="backToStep2" class="text-gray-600 hover:text-blue-600 px-6 py-2 rounded-full font-medium transition">Back</button>
+                            <button id="nextToStep4" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium transition">Next: Your Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Your Details -->
+                    <div id="step4" class="booking-content hidden">
+                        <h3 class="text-xl font-bold mb-6">Your Information</h3>
+                        
+                        <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-medium">Appointment Summary</h4>
+                                <button class="text-blue-600 hover:text-blue-800 text-sm">Edit</button>
+                            </div>
+                            <p class="text-gray-700">Classic Gentleman's Cut with Marcus Johnson</p>
+                            <p class="text-gray-700">June 15, 2023 at 2:00 PM</p>
+                        </div>
+                        
+                        <form>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                                    <input type="text" id="firstName" class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                                    <input type="text" id="lastName" class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">Special Requests (Optional)</label>
+                                <textarea id="notes" rows="3" class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500"></textarea>
+                            </div>
+                            
+                            <div class="flex items-center mb-6">
+                                <input type="checkbox" id="terms" class="mr-2">
+                                <label for="terms" class="text-sm text-gray-700">I agree to the cancellation policy and terms of service</label>
+                            </div>
+                        </form>
+
+                        <div class="mt-8 flex justify-between">
+                            <button id="backToStep3" class="text-gray-600 hover:text-blue-600 px-6 py-2 rounded-full font-medium transition">Back</button>
+                            <button id="confirmBooking" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium transition">Confirm Booking</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Visit Us</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">We're located in the heart of downtown, ready to welcome you for your next grooming experience.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                        <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-blue-600 mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium">Address</h4>
+                                    <p class="text-gray-600">123 Barber Street, Downtown<br>Cityville, CV 12345</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-blue-600 mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium">Phone</h4>
+                                    <p class="text-gray-600">(555) 123-4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-blue-600 mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium">Email</h4>
+                                    <p class="text-gray-600">hello@gentlemansedge.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold mb-6">Opening Hours</h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between border-b pb-2">
+                                <span class="font-medium">Monday - Friday</span>
+                                <span class="text-gray-600">9:00 AM - 7:00 PM</span>
+                            </div>
+                            <div class="flex justify-between border-b pb-2">
+                                <span class="font-medium">Saturday</span>
+                                <span class="text-gray-600">8:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">Sunday</span>
+                                <span class="text-gray-600">10:00 AM - 4:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="h-full">
+                    <div class="bg-white p-4 rounded-xl shadow-lg h-full">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3985.5484109992866!2d102.56477297409891!3d2.0495201979203356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d041b29df13f3f%3A0x6b0ee2182a4f9cb8!2sMuar%2C%20Johor!5e0!3m2!1sen!2smy!4v1691314156742!5m2!1sen!2smy" width="100%" height="100%" style="min-height: 500px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-lg"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-cut text-blue-500 text-2xl"></i>
+                        <span class="text-xl font-bold">Gentleman's Edge</span>
+                    </div>
+                    <p class="text-gray-400">Precision cuts for the modern gentleman since 2010.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="#barbers" class="text-gray-400 hover:text-white transition">Our Barbers</a></li>
+                        <li><a href="#booking" class="text-gray-400 hover:text-white transition">Book Now</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Haircuts</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Beard Grooming</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Hot Towel Shave</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Hair Coloring</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kids' Cuts</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-tiktok text-xl"></i></a>
+                    </div>
+                    <p class="text-gray-400">Subscribe to our newsletter for special offers.</p>
+                    <div class="mt-4 flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg focus:outline-none text-black">
+                        <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r-lg transition">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Gentleman's Edge Barbershop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden opacity-0">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-95">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Booking Confirmed!</h3>
+                <p class="text-gray-600">Your appointment has been successfully scheduled.</p>
+            </div>
+            
+            <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                <p class="font-medium mb-2">Appointment Details:</p>
+                <p class="text-gray-700">Classic Gentleman's Cut with Marcus Johnson</p>
+                <p class="text-gray-700">June 15, 2023 at 2:00 PM</p>
+            </div>
+            
+            <p class="text-gray-600 text-sm mb-6">A confirmation email has been sent to your email address with all the details.</p>
+            
+            <button id="closeModal" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition">Done</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuButton').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Booking steps navigation
+        document.getElementById('nextToStep2').addEventListener('click', function() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            updateStepIndicator(2);
+        });
+
+        document.getElementById('backToStep1').addEventListener('click', function() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            updateStepIndicator(1);
+        });
+
+        document.getElementById('nextToStep3').addEventListener('click', function() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            updateStepIndicator(3);
+        });
+
+        document.getElementById('backToStep2').addEventListener('click', function() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            updateStepIndicator(2);
+        });
+
+        document.getElementById('nextToStep4').addEventListener('click', function() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+            updateStepIndicator(4);
+        });
+
+        document.getElementById('backToStep3').addEventListener('click', function() {
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            updateStepIndicator(3);
+        });
+
+        // Update step indicator
+        function updateStepIndicator(activeStep) {
+            const steps = document.querySelectorAll('.booking-step');
+            
+            steps.forEach((step, index) => {
+                const number = step.querySelector('div');
+                
+                if (index < activeStep - 1) {
+                    step.classList.remove('opacity-50');
+                    number.classList.remove('bg-gray-300', 'text-gray-700');
+                    number.classList.add('bg-blue-600', 'text-white');
+                } else if (index === activeStep - 1) {
+                    step.classList.remove('opacity-50');
+                    number.classList.remove('bg-gray-300', 'text-gray-700');
+                    number.classList.add('bg-blue-600', 'text-white');
+                } else {
+                    step.classList.add('opacity-50');
+                    number.classList.remove('bg-blue-600', 'text-white');
+                    number.classList.add('bg-gray-300', 'text-gray-700');
+                }
+            });
+        }
+
+        // Calendar day selection
+        const calendarDays = document.querySelectorAll('.calendar-day');
+        calendarDays.forEach(day => {
+            day.addEventListener('click', function() {
+                calendarDays.forEach(d => d.classList.remove('bg-blue-600', 'text-white'));
+                this.classList.add('bg-blue-600', 'text-white');
+            });
+        });
+
+        // Time slot selection
+        const timeSlots = document.querySelectorAll('.time-slot');
+        timeSlots.forEach(slot => {
+            slot.addEventListener('click', function() {
+                timeSlots.forEach(s => s.classList.remove('bg-blue-600', 'text-white', 'border-blue-600'));
+                this.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+            });
+        });
+
+        // Confirm booking and show modal
+        document.getElementById('confirmBooking').addEventListener('click', function() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+            }, 10);
+        });
+
+        // Close modal
+        document.getElementById('closeModal').addEventListener('click', function() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.remove('opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
